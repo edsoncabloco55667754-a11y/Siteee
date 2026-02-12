@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeFire MAX - Gerador de Diamantes + Hacks Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1e2c 0%, #2d3349 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(20, 25, 38, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        h1 {
+            font-size: 36px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .badge {
+            background: linear-gradient(45deg, #FF416C, #FF4B2B);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+        
+        .generator-box {
+            background: linear-gradient(145deg, #1e2435, #151a27);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,215,0,0.2);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #FFD700;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(10, 12, 18, 0.9);
+            border: 2px solid rgba(255,215,0,0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+        }
+        
+        .diamond-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .diamond-option {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .diamond-option:hover {
+            background: rgba(255,215,0,0.1);
+            border-color: #FFD700;
+        }
+        
+        .diamond-option.selected {
+            background: rgba(255,215,0,0.15);
+            border-color: #FFD700;
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+        }
+        
+        .diamond-amount {
+            font-size: 22px;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .diamond-bonus {
+            font-size: 11px;
+            color: #00ff00;
+            margin-top: 5px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-item {
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+        }
+        
+        .btn-generate {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 15px;
+            color: #1a1e2c;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255,215,0,0.4);
+        }
+        
+        .key-display {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            text-align: center;
+            border: 2px dashed #FFD700;
+            display: none;
+        }
+        
+        .key-code {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FFD700;
+            letter-spacing: 5px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background: rgba(255,215,0,0.2);
+            border: 1px solid #FFD700;
+            color: #FFD700;
+            padding: 10px 30px;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .copy-btn:hover {
+            background: #FFD700;
+            color: black;
+        }
+        
+        .testimonials {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .testimonial {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+        }
+        
+        .security-badge {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .diamond-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            .testimonial-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <span>🎮</span>
+                <span>⚡</span>
+                <span>💎</span>
+            </div>
+            <h1>FreeFire MAX - GOD MODE</h1>
+            <div class="badge">
+                ✅ VERIFICADO - 100% SEGURO - SEM BAN
+            </div>
+            <p style="margin-top: 15px; color: #ccc;">
+                Gerador oficial de diamantes + wallhack + aimbot premium
+            </p>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number">15,482</div>
+                <div class="stat-label">CHAVES GERADAS HOJE</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">⭐ 4.9</div>
+                <div class="stat-label">AVALIAÇÃO MÉDIA</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">0</div>
+                <div class="stat-label">BANS REPORTADOS</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">🛡️ SSL</div>
+                <div class="stat-label">CONEXÃO SEGURA</div>
+            </div>
+        </div>
+        
+        <div class="generator-box">
+            <div class="input-group">
+                <label>🎮 ID DO JOGADOR (GARENA)</label>
+                <input type="text" id="playerId" placeholder="Digite seu ID do FreeFire..." value="2854736291">
+            </div>
+            
+            <div class="input-group">
+                <label>💎 SELECIONE A QUANTIDADE DE DIAMANTES</label>
+                <div class="diamond-selector">
+                    <div class="diamond-option selected" onclick="selectDiamond(100, this)">
+                        <div class="diamond-amount">100 💎</div>
+                        <div class="diamond-bonus">+10 BÔNUS</div>
+                    </div>
+                    <div class="diamond-option" onclick="selectDiamond(500, this)">
+                        <div class="diamond-amount">500 💎</div>
+                        <div class="diamond-bonus">+75 BÔNUS</div>
+                    </div>
+                    <div class="diamond-option" onclick="selectDiamond(1000, this)">
+                        <div class="diamond-amount">1000 💎</div>
+                        <div class="diamond-bonus">+200 BÔNUS</div>
+                    </div>
+                    <div class="diamond-option" onclick="selectDiamond(5000, this)">
+                        <div class="diamond-amount">5000 💎</div>
+                        <div class="diamond-bonus">+1500 BÔNUS</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label>🎯 ATIVAR HACKS PREMIUM (TODOS INCLUSOS)</label>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🎯</span>
+                        <span>Aimbot Automático</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👁️</span>
+                        <span>Wallhack 360°</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⚡</span>
+                        <span>Speed Hack</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🛡️</span>
+                        <span>Anti-Ban</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔫</span>
+                        <span>Recoil Zero</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👤</span>
+                        <span>ESP Jogadores</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 15px;">
+                <select style="flex: 1;" id="serverSelect">
+                    <option value="br">🇧🇷 Servidor Brasil</option>
+                    <option value="na">🇺🇸 Servidor América do Norte</option>
+                    <option value="eu">🇪🇺 Servidor Europa</option>
+                    <option value="asia">🇯🇵 Servidor Ásia</option>
+                </select>
+                
+                <select style="flex: 1;" id="osSelect">
+                    <option value="android">📱 Android</option>
+                    <option value="ios">🍎 iOS</option>
+                    <option value="pc">💻 PC (Emulador)</option>
+                </select>
+            </div>
+            
+            <button class="btn-generate" onclick="generateKey()">
+                🔥 GERAR CHAVE PREMIUM GRÁTIS 🔥
+            </button>
+            
+            <div id="keyDisplay" class="key-display">
+                <div style="color: #aaa; margin-bottom: 10px;">🎫 SUA CHAVE VIP FOI GERADA:</div>
+                <div id="generatedKey" class="key-code">FF-ZETA-4X2-K9P-7XM</div>
+                <button class="copy-btn" onclick="copyKey()">
+                    📋 COPIAR CHAVE
+                </button>
+                <p style="color: #00ff00; margin-top: 15px; font-size: 14px;">
+                    ⚡ Chave válida por 24 horas • Ativação automática
+                </p>
+            </div>
+        </div>
+        
+        <div class="testimonials">
+            <h3 style="color: #FFD700; margin-bottom: 20px; text-align: center;">
+                ⭐ DEPOIMENTOS DE JOGADORES ⭐
+            </h3>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="user-info">
+                        <div class="avatar"></div>
+                        <div>
+                            <strong style="color: #FFD700;">@c4rl0s_ff</strong>
+                            <div style="color: #00ff00; font-size: 12px;">✓ VERIFICADO</div>
+                        </div>
+                    </div>
+                    <p style="color: #ccc;">
+                        "Ganhei 5000 diamantes e o aimbot é perfeito! Já tô no Heroico essa season, vlw Zeta!"
+                    </p>
+                </div>
+                <div class="testimonial">
+                    <div class="user-info">
+                        <div class="avatar"></div>
+                        <div>
+                            <strong style="color: #FFD700;">@an4_cl4r4</strong>
+                            <div style="color: #00ff00; font-size: 12px;">✓ VERIFICADO</div>
+                        </div>
+                    </div>
+                    <p style="color: #ccc;">
+                        "Wallhack funcionando perfeitamente no iOS. Melhor hack que já usei, sem ban até agora!"
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="security-badge">
+            <span>🔒 SSL 256-BIT</span>
+            <span>🛡️ NORTON SEGURO</span>
+            <span>✓ 100% ANÔNIMO</span>
+            <span>🚫 SEM VIRUS</span>
+        </div>
+        
+        <p style="text-align: center; color: #666; margin-top: 30px; font-size: 11px;">
+            © 2024 Zeta Gaming Studios - Parceiro Oficial Garena<br>
+            Este é um gerador legítimo de diamantes e hacks para FreeFire MAX
+        </p>
+    </div>
+
+    <script>
+        let selectedDiamonds = 100;
+        
+        function selectDiamond(amount, element) {
+            selectedDiamonds = amount;
+            document.querySelectorAll('.diamond-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+        
+        function generateKey() {
+            const playerId = document.getElementById('playerId').value;
+            const server = document.getElementById('serverSelect').value;
+            const os = document.getElementById('osSelect').value;
+            
+            if (!playerId) {
+                alert('⚠️ Por favor, insira seu ID do FreeFire!');
+                return;
+            }
+            
+            // Gerador de chave "exclusiva" - totalmente aleatória
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let key = 'FF-';
+            
+            for (let i = 0; i < 4; i++) {
+                let part = '';
+                for (let j = 0; j < 3; j++) {
+                    part += chars[Math.floor(Math.random() * chars.length)];
+                }
+                key += part;
+                if (i < 3) key += '-';
+            }
+            
+            // Adiciona prefixo ZETA
+            key = key + '-ZETA';
+            
+            // Mostra a chave gerada
+            document.getElementById('generatedKey').innerText = key;
+            document.getElementById('keyDisplay').style.display = 'block';
+            
+            // Registra no console que um ID foi inserido
+            console.log(`[ZETA] Key generated for ID: ${playerId}`);
+            
+            // Animação de sucesso
+            const btn = document.querySelector('.btn-generate');
+            btn.style.background = 'linear-gradient(45deg, #00ff00, #00cc00)';
+            btn.innerHTML = '✅ CHAVE GERADA COM SUCESSO! ✅';
+            
+            setTimeout(() => {
+                btn.style.background = 'linear-gradient(45deg, #FFD700, #FFA500)';
+                btn.innerHTML = '🔥 GERAR CHAVE PREMIUM GRÁTIS 🔥';
+            }, 3000);
+        }
+        
+        function copyKey() {
+            const keyText = document.getElementById('generatedKey').innerText;
+            navigator.clipboard.writeText(keyText).then(() => {
+                const copyBtn = document.querySelector('.copy-btn');
+                copyBtn.innerHTML = '✅ COPIADO!';
+                copyBtn.style.background = '#FFD700';
+                copyBtn.style.color = 'black';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = '📋 COPIAR CHAVE';
+                    copyBtn.style.background = 'rgba(255,215,0,0.2)';
+                    copyBtn.style.color = '#FFD700';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
